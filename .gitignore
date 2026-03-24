@@ -1,0 +1,7 @@
+backend/.env
+backend/__pycache__/
+backend/venv/
+.env
+venv/
+__pycache__/
+*.pyc

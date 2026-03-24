@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoxSpher | Patient-Centric Healthcare Ecosystem</title>
+    <link rel="icon" type="image/png" href="DoxSphere-Logo-Png-File.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --dox-teal: #2DB1A8;
+            --dox-teal-dark: #249a92;
+            --dox-navy: #1B315E;
+            --dox-navy-soft: #253d73;
+            --slate-50: #f8fafc;
+            --slate-100: #f1f5f9;
+            --slate-200: #e2e8f0;
+            --slate-600: #475569;
+            --whatsapp-green: #25D366;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dox-navy);
+            background-color: #FFFFFF;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .section-padding {
+            padding: 120px 0;
+        }
+
+        .bg-teal {
+            background-color: var(--dox-teal) !important;
+        }
+
+        .bg-navy {
+            background-color: var(--dox-navy) !important;
+        }
+
+        /* --- Navigation --- */
+        .navbar {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--slate-100);
+            padding: 1.2rem 0;
+        }
+
+        .navbar-brand img {
+            height: 45px;
+            width: auto;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: var(--dox-navy) !important;
+            margin: 0 1rem;
+            font-size: 0.95rem;
+        }
+
+        .nav-link:hover {
+            color: var(--dox-teal) !important;
+        }
+
+        /* --- Email Float --- */
+        .email-float {
+            position: fixed;
+            width: 65px;
+            height: 65px;
+            bottom: 40px;
+            right: 40px;
+            background: linear-gradient(135deg, #1B315E 0%, #102244 100%);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            text-decoration: none;
+            z-index: 1000;
+            box-shadow: 0 10px 25px rgba(27, 49, 94, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .email-tooltip {
+            position: absolute;
+            right: 80px;
+            background-color: var(--dox-teal);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, transform 0.3s;
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .email-tooltip::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            margin-top: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: transparent transparent transparent var(--dox-teal);
+        }
+
+        .email-float:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 15px 35px rgba(27, 49, 94, 0.5);
+        }
+
+        .email-float:hover .email-tooltip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+
+        .pulse-ring {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid var(--dox-teal);
+            animation: email-pulse 2s infinite;
+            opacity: 0;
+        }
+
+        @keyframes email-pulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: scale(1.6);
+                opacity: 0;
+            }
+        }
+
+        /* --- Hero --- */
+        .hero-patient {
+            background:
+                radial-gradient(at 0% 0%, rgba(45, 177, 168, 0.03) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(45, 177, 168, 0.05) 0px, transparent 50%);
+            margin-block-start: 3rem;
+        }
+
+        .hero-title {
+            font-weight: 800;
+            font-size: 4rem;
+            letter-spacing: -2px;
+            line-height: 1.1;
+        }
+
+        /* --- Cards --- */
+        .patient-card {
+            border: 1px solid var(--slate-200);
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            background: #fff;
+            height: 100%;
+        }
+
+        .patient-card:hover {
+            border-color: var(--dox-teal);
+            box-shadow: 0 20px 40px rgba(45, 177, 168, 0.08);
+            transform: translateY(-5px);
+        }
+
+        .icon-box {
+            width: 56px;
+            height: 56px;
+            background: var(--medical-blue);
+            color: var(--dox-teal);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 1.5rem;
+        }
+
+        /* --- Report Preview --- */
+        .report-preview {
+            background: white;
+            border-radius: 16px;
+            padding: 18px;
+            border: 1px solid var(--slate-200);
+            margin-bottom: 12px;
+            transition: 0.3s;
+        }
+
+        .report-preview:hover {
+            border-color: var(--dox-teal);
+            cursor: pointer;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--dox-teal);
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        .text-teal {
+            color: var(--dox-teal);
+        }
+
+        /* --- Buttons --- */
+        .btn-teal {
+            background: var(--dox-teal);
+            color: #fff;
+            border-radius: 10px;
+            font-weight: 600;
+            padding: 12px 32px;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn-teal:hover {
+            background: #249a92;
+            transform: scale(1.02);
+            color: #fff;
+        }
+
+        .btn-outline-navy {
+            border: 2px solid var(--dox-navy);
+            color: var(--dox-navy);
+            font-weight: 700;
+            padding: 12px 32px;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .btn-outline-navy:hover {
+            border-color: var(--dox-teal) !important;
+            background-color: transparent !important;
+            color: var(--dox-teal) !important;
+        }
+
+        .section-title {
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--dox-navy);
+        }
+
+        @media (max-width: 991.98px) {
+            .navbar-nav {
+                align-items: flex-start !important;
+            }
+
+            .nav-item {
+                width: 100%;
+                margin: 8px 0 !important;
+            }
+
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            .section-padding {
+                padding: 80px 0;
+            }
+
+            .cta {
+                flex-direction: column;
+            }
+        }
+
+        /* ============================================================
+           DOXAI CHATBOT STYLES
+        ============================================================ */
+
+        /* Toggle Button */
+        #dox-chat-toggle {
+            position: fixed;
+            bottom: 120px;
+            right: 40px;
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, var(--dox-teal) 0%, var(--dox-teal-dark) 100%);
+            color: #fff;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            cursor: pointer;
+            z-index: 1001;
+            box-shadow: 0 10px 28px rgba(45, 177, 168, 0.4);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #dox-chat-toggle:hover {
+            transform: scale(1.1) translateY(-4px);
+            box-shadow: 0 18px 40px rgba(45, 177, 168, 0.5);
+        }
+
+        .chat-pulse {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid var(--dox-teal);
+            animation: chatPulse 2.5s infinite;
+            opacity: 0;
+        }
+
+        @keyframes chatPulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.7;
+            }
+
+            100% {
+                transform: scale(1.7);
+                opacity: 0;
+            }
+        }
+
+        .chat-badge {
+            position: absolute;
+            top: -3px;
+            right: -3px;
+            width: 18px;
+            height: 18px;
+            background: #ef4444;
+            border-radius: 50%;
+            border: 2px solid white;
+            font-size: 9px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .chat-tooltip-lbl {
+            position: absolute;
+            right: 80px;
+            background: var(--dox-navy);
+            color: white;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, transform 0.3s;
+            transform: translateX(8px);
+        }
+
+        .chat-tooltip-lbl::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            margin-top: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: transparent transparent transparent var(--dox-navy);
+        }
+
+        #dox-chat-toggle:hover .chat-tooltip-lbl {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+
+        /* Chat Window */
+        #dox-chat-window {
+            position: fixed;
+            bottom: 200px;
+            right: 40px;
+            width: 380px;
+            height: 545px;
+            background: #fff;
+            border-radius: 24px;
+            box-shadow: 0 30px 80px rgba(27, 49, 94, 0.2), 0 0 0 1px rgba(45, 177, 168, 0.12);
+            display: flex;
+            flex-direction: column;
+            z-index: 1002;
+            overflow: hidden;
+            transform: scale(0.85) translateY(30px);
+            transform-origin: bottom right;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #dox-chat-window.open {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* Header */
+        .dox-chat-header {
+            background: linear-gradient(135deg, var(--dox-navy) 0%, #253d73 100%);
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .dox-avatar {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--dox-teal), var(--dox-teal-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: white;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .dox-avatar-dot {
+            position: absolute;
+            bottom: 1px;
+            right: 1px;
+            width: 10px;
+            height: 10px;
+            background: #22c55e;
+            border-radius: 50%;
+            border: 2px solid var(--dox-navy);
+        }
+
+        .dox-chat-header-info h6 {
+            color: #fff;
+            font-weight: 700;
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .dox-chat-header-info span {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.75rem;
+        }
+
+        .dox-chat-close {
+            margin-left: auto;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 16px;
+        }
+
+        .dox-chat-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Quick Chips */
+        .dox-quick-bar {
+            background: #f8fafc;
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--slate-100);
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            flex-shrink: 0;
+            scrollbar-width: none;
+        }
+
+        .dox-quick-bar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .dox-quick-chip {
+            background: white;
+            border: 1.5px solid var(--slate-200);
+            color: var(--dox-navy);
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .dox-quick-chip:hover {
+            border-color: var(--dox-teal);
+            color: var(--dox-teal);
+            background: rgba(45, 177, 168, 0.05);
+        }
+
+        /* Messages */
+        .dox-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: #fafbfc;
+        }
+
+        .dox-messages::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .dox-messages::-webkit-scrollbar-thumb {
+            background: var(--slate-200);
+            border-radius: 4px;
+        }
+
+        .dox-msg {
+            display: flex;
+            gap: 8px;
+            align-items: flex-end;
+            animation: msgIn 0.3s ease;
+        }
+
+        .dox-msg.user {
+            flex-direction: row-reverse;
+        }
+
+        @keyframes msgIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dox-msg-bubble {
+            max-width: 80%;
+            padding: 11px 15px;
+            border-radius: 18px;
+            font-size: 0.84rem;
+            line-height: 1.55;
+        }
+
+        .dox-msg.bot .dox-msg-bubble {
+            background: white;
+            color: var(--dox-navy);
+            border: 1px solid var(--slate-100);
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .dox-msg.user .dox-msg-bubble {
+            background: linear-gradient(135deg, var(--dox-teal), var(--dox-teal-dark));
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .dox-msg-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--dox-teal), var(--dox-navy));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .dox-msg-time {
+            font-size: 0.65rem;
+            color: #94a3b8;
+            margin-top: 3px;
+            padding: 0 4px;
+        }
+
+        .dox-msg.user .dox-msg-time {
+            text-align: right;
+        }
+
+        /* Typing Indicator */
+        .dox-typing {
+            display: flex;
+            gap: 8px;
+            align-items: flex-end;
+        }
+
+        .dox-typing-bubble {
+            background: white;
+            border: 1px solid var(--slate-100);
+            border-radius: 18px;
+            border-bottom-left-radius: 4px;
+            padding: 13px 18px;
+            display: flex;
+            gap: 5px;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .dox-typing-bubble span {
+            width: 7px;
+            height: 7px;
+            background: var(--dox-teal);
+            border-radius: 50%;
+            animation: typingBounce 1.2s infinite;
+        }
+
+        .dox-typing-bubble span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .dox-typing-bubble span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typingBounce {
+
+            0%,
+            60%,
+            100% {
+                transform: translateY(0);
+                opacity: 0.5;
+            }
+
+            30% {
+                transform: translateY(-6px);
+                opacity: 1;
+            }
+        }
+
+        /* Input Area */
+        .dox-chat-input-area {
+            padding: 14px 16px;
+            background: white;
+            border-top: 1px solid var(--slate-100);
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+            flex-shrink: 0;
+        }
+
+        #dox-chat-input {
+            flex: 1;
+            border: 1.5px solid var(--slate-200);
+            border-radius: 14px;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            font-family: 'Inter', sans-serif;
+            resize: none;
+            outline: none;
+            transition: border-color 0.2s;
+            max-height: 100px;
+            min-height: 42px;
+            line-height: 1.4;
+            color: var(--dox-navy);
+        }
+
+        #dox-chat-input:focus {
+            border-color: var(--dox-teal);
+        }
+
+        #dox-chat-input::placeholder {
+            color: #94a3b8;
+        }
+
+        #dox-chat-send {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--dox-teal), var(--dox-teal-dark));
+            border: none;
+            border-radius: 12px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+            font-size: 16px;
+        }
+
+        #dox-chat-send:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 16px rgba(45, 177, 168, 0.4);
+        }
+
+        #dox-chat-send:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .dox-chat-footer {
+            text-align: center;
+            padding: 6px 0 8px;
+            font-size: 0.65rem;
+            color: #94a3b8;
+            background: white;
+            border-top: 1px solid var(--slate-100);
+            flex-shrink: 0;
+        }
+
+        .dox-chat-footer span {
+            color: var(--dox-teal);
+            font-weight: 700;
+        }
+
+        @media (max-width: 480px) {
+            #dox-chat-window {
+                right: 12px;
+                left: 12px;
+                width: auto;
+                bottom: 160px;
+                height: 60vh;
+            }
+
+            #dox-chat-toggle {
+                right: 20px;
+                bottom: 100px;
+            }
+
+            .email-float {
+                right: 20px;
+                bottom: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ── Email Float ─────────────────────────────────────────────── -->
+    <a href="mailto:doxspher@gmail.com?subject=Inquiry%20about%20DoxSpher%20Management%20Ecosystem&body=Namaste%20DoxSpher%20Team,%20I%20want%20to%20know%20more%20about%20DoxSpher%20App"
+        class="email-float">
+        <i class="bi bi-envelope-fill"></i>
+        <span class="email-tooltip">Contact Us</span>
+        <span class="pulse-ring"></span>
+    </a>
+
+    <!-- ================================================================
+     DOXAI CHATBOT TOGGLE BUTTON
+================================================================ -->
+    <button id="dox-chat-toggle" aria-label="Open DoxAI Assistant">
+        <i class="bi bi-robot" id="chat-icon"></i>
+        <span class="chat-pulse"></span>
+        <span class="chat-badge" id="chat-badge">1</span>
+        <span class="chat-tooltip-lbl">Ask DoxAI</span>
+    </button>
+
+    <!-- ================================================================
+     DOXAI CHATBOT WINDOW
+================================================================ -->
+    <div id="dox-chat-window" role="dialog" aria-label="DoxAI Patient Assistant">
+
+        <!-- Header -->
+        <div class="dox-chat-header">
+            <div class="dox-avatar">
+                <i class="bi bi-robot"></i>
+                <span class="dox-avatar-dot"></span>
+            </div>
+            <div class="dox-chat-header-info">
+                <h6>DoxAI Assistant</h6>
+                <span>Your Patient Health Guide</span>
+            </div>
+            <button class="dox-chat-close" id="dox-close-btn" aria-label="Close">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <!-- Quick Chips -->
+        <div class="dox-quick-bar" id="dox-quick-bar">
+            <button class="dox-quick-chip" data-q="What is DoxSpher Patient Portal?">What is DoxSpher?</button>
+            <button class="dox-quick-chip" data-q="How do I book an appointment?">Book Appointment</button>
+            <button class="dox-quick-chip" data-q="How do I access my medical records?">My Records</button>
+            <button class="dox-quick-chip" data-q="How does online consultation work?">Online Consult</button>
+            <button class="dox-quick-chip" data-q="How do I get my lab reports?">Lab Reports</button>
+            <button class="dox-quick-chip" data-q="How do I register as a patient?">Register</button>
+        </div>
+
+        <!-- Messages -->
+        <div class="dox-messages" id="dox-messages"></div>
+
+        <!-- Input -->
+        <div class="dox-chat-input-area">
+            <textarea id="dox-chat-input" rows="1"
+                placeholder="Ask about your health records, appointments…"></textarea>
+            <button id="dox-chat-send" aria-label="Send">
+                <i class="bi bi-send-fill"></i>
+            </button>
+        </div>
+
+        <div class="dox-chat-footer">Powered by <span>DoxAI</span> &bull; Groq LLaMA 3.3 &bull; Free &amp; Secure</div>
+    </div>
+
+
+    <!-- ================================================================
+     NAVBAR
+================================================================ -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="https://doxspher.webereducom.in/doxspher-user.html">
+                <img src="DoxSpher-Transparent-Logo-2.png" alt="DoxSpher Logo"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span style="display:none;">
+                    <span class="text-teal">Dox</span><span style="color:var(--dox-navy)">Spher</span>
+                </span>
+                <span class="ms-2 border-start ps-2 text-muted fw-normal d-none d-sm-inline-block"
+                    style="font-size:0.75rem; letter-spacing:1px; text-transform:uppercase;">Patient Portal</span>
+            </a>
+
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="offcanvas"
+                data-bs-target="#mobileMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse d-none d-lg-block">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#how-it-works">How it Works</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Offcanvas -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title fw-bold">Menu</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="navbar-nav flex-column">
+                <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="#how-it-works">How it Works</a></li>
+            </ul>
+        </div>
+    </div>
+
+
+    <!-- ================================================================
+     HERO
+================================================================ -->
+    <header class="hero-patient section-padding overflow-hidden">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <div class="d-flex align-items-center gap-2 mb-4">
+                        <span class="badge bg-navy px-3 py-2 rounded-pill">Smart. Secure. Modern.</span>
+                        <span class="text-muted small fw-bold text-uppercase">Early Access Phase</span>
+                    </div>
+                    <h1 class="hero-title mb-4">Your Health,<br><span class="text-teal">Fully Digitized.</span></h1>
+                    <p class="lead text-secondary mb-3 pe-lg-5">
+                        Modernizing the Healthcare ecosystem through secure, intelligent, and user-centric management.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <button class="btn btn-teal shadow-lg" data-bs-toggle="modal"
+                            data-bs-target="#regModal">Register</button>
+                        <button class="btn btn-outline-navy" data-bs-toggle="modal" data-bs-target="#regModal">Sign
+                            In</button>
+                    </div>
+                    <div class="mt-4 d-flex gap-4">
+                        <div class="small text-muted"><i class="bi bi-shield-check text-teal me-1"></i> HIPAA Compliant
+                        </div>
+                        <div class="small text-muted"><i class="bi bi-star-fill text-warning me-1"></i> 4.9/5 Patient
+                            Rating</div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="p-5 rounded-5 shadow-sm"
+                        style="background:var(--medical-blue); border:2px dashed var(--dox-teal);">
+                        <div class="report-preview">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="fw-bold mb-0">Cardiology Consultation</h6>
+                                    <small class="text-muted">Dr. Aris Thorne &bull; Scheduled 10:30 AM</small>
+                                </div>
+                                <i class="bi bi-camera-video text-teal"></i>
+                            </div>
+                        </div>
+                        <div class="report-preview">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="fw-bold mb-0">Hemoglobin Report</h6>
+                                    <small class="text-muted">Apollo Labs &bull; Ready for review</small>
+                                </div>
+                                <span class="status-dot"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- ================================================================
+     ABOUT
+================================================================ -->
+    <section id="about" class="py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div class="pe-lg-5">
+                        <h2 class="display-6 fw-bold mb-4">Our <span class="text-teal">Mission</span></h2>
+                        <p class="text-secondary mb-4">
+                            Our mission is to empower doctors by automating the "boring" parts of healthcare —
+                            scheduling, billing, and report tracking — allowing them to focus 100% on patient care.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div class="pe-lg-5">
+                        <h2 class="display-6 fw-bold mb-4">Our <span class="text-teal">Vision</span></h2>
+                        <p class="text-secondary mb-4">
+                            To build a secure, intelligent, and user-friendly healthcare platform that simplifies
+                            appointments, online consultations, digital patient records, and practice management —
+                            empowering doctors and improving patient care through technology.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================================================================
+     FEATURE CARDS
+================================================================ -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="patient-card">
+                        <div class="icon-box"><i class="bi bi-calendar-check"></i></div>
+                        <h5 class="fw-bold">Smart Scheduling</h5>
+                        <p class="text-secondary small lh-lg">
+                            Real-time availability syncing. Choose your preferred slot and get instant
+                            confirmation without the wait-times.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="patient-card">
+                        <div class="icon-box"><i class="bi bi-cloud-arrow-up"></i></div>
+                        <h5 class="fw-bold">Unified History</h5>
+                        <p class="text-secondary small lh-lg">
+                            Your medical records are never fragmented. Access labs, scans, and prescriptions
+                            from multiple clinics in one timeline.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="patient-card">
+                        <div class="icon-box"><i class="bi bi-capsule"></i></div>
+                        <h5 class="fw-bold">Digital Refills</h5>
+                        <p class="text-secondary small lh-lg">
+                            Get prescriptions sent directly to your phone. Easily share them with pharmacists
+                            or request digital refills with one tap.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================================================================
+     RECORDS SECTION
+================================================================ -->
+    <section class="py-5 bg-light">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="section-title mb-4">No more paper files.<br>No more <span class="text-teal">lost
+                            reports.</span></h2>
+                    <p class="text-secondary mb-4">
+                        DoxSpher creates a seamless bridge between diagnostic centers and your personal health vault.
+                        When your results are ready, they're already in your pocket.
+                    </p>
+                    <div class="d-flex align-items-start mb-4">
+                        <div class="icon-box me-3" style="width:40px;height:40px;flex-shrink:0;"><i
+                                class="bi bi-activity small"></i></div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Health Trend Analysis</h6>
+                            <p class="small text-muted">Automatically visualize your vitals and lab markers over time to
+                                spot patterns.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start">
+                        <div class="icon-box me-3" style="width:40px;height:40px;flex-shrink:0;"><i
+                                class="bi bi-share small"></i></div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Secure Provider Access</h6>
+                            <p class="small text-muted">Grant temporary access to your files to a specialist with a
+                                secure 6-digit PIN.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5 offset-lg-1">
+                    <div class="p-4 bg-white rounded-4 border shadow-sm">
+                        <p class="small text-uppercase fw-bold text-muted mb-3" style="letter-spacing:1px;">Recent
+                            Activities</p>
+                        <div class="report-preview">
+                            <h6 class="fw-bold mb-0">Full Body Checkup</h6>
+                            <small class="text-muted">Metabolic Center &bull; Today, 09:12 AM</small>
+                        </div>
+                        <div class="report-preview opacity-50">
+                            <h6 class="fw-bold mb-0">Chest X-Ray</h6>
+                            <small class="text-muted">City Imaging &bull; 12 Oct 2025</small>
+                        </div>
+                        <div class="mt-3 text-center">
+                            <a href="#" class="text-teal small fw-bold text-decoration-none">
+                                View All Records <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================================================================
+     CTA
+================================================================ -->
+    <section class="py-5">
+        <div class="container py-5 text-center">
+            <div class="p-5 rounded-5"
+                style="background:var(--dox-navy);color:white;background-image:radial-gradient(circle at 20% 30%,rgba(45,177,168,0.15),transparent);">
+                <h2 class="section-title text-white mb-3">A better way to manage health.</h2>
+                <p class="mb-5 text-white-50 mx-auto" style="max-width:500px;">
+                    Join thousands of patients who have switched to India's most modern healthcare ecosystem.
+                </p>
+                <div class="d-flex justify-content-center gap-3 cta">
+                    <button class="btn btn-teal px-5">Join Waiting List</button>
+                    <button class="btn btn-outline-light px-5">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================================================================
+     FOOTER
+================================================================ -->
+    <footer class="bg-white text-dark py-5 border-top">
+        <div class="container py-4">
+            <div class="row gy-5">
+                <div class="col-lg-4">
+                    <img src="DoxSpher-Transparent-Logo-2.png" alt="DoxSpher" style="height:40px;" class="mb-4">
+                    <p class="text-dark-50 pe-lg-5">
+                        A secure, integrated healthcare sphere designed to make clinical administration invisible.
+                    </p>
+                </div>
+                <div class="col-6 col-lg-2 ms-lg-auto">
+                    <h6 class="fw-bold mb-4">Platform</h6>
+                    <ul class="list-unstyled text-dark-50 small">
+                        <li class="mb-2"><a href="https://doxspher.webereducom.in/"
+                                class="text-decoration-none text-dark">Doctor Portal</a></li>
+                        <li class="mb-2"><a href="https://doxspher.webereducom.in/doxspher-user.html"
+                                class="text-dark text-decoration-none">Patient Portal</a></li>
+                        <li class="mb-2">Diagnostics Feed</li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h6 class="fw-bold mb-4">India Head Office</h6>
+                    <p class="small text-dark-50">
+                        Mumbai, Maharashtra &bull; 401202<br>
+                        <a href="mailto:doxspher@gmail.com"
+                            class="text-decoration-none text-teal">doxspher@gmail.com</a>
+                    </p>
+                </div>
+            </div>
+            <hr class="my-5 opacity-10">
+            <div class="d-flex flex-column flex-md-row justify-content-between small text-dark-50 align-items-center">
+                <p class="mb-0">&copy; 2026 DoxSpher Ecosystems India. All rights reserved.</p>
+                <div class="d-flex gap-4 mt-3 mt-md-0">
+                    <i class="bi bi-linkedin fs-5"></i>
+                    <i class="bi bi-twitter-x fs-5"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ================================================================
+     REGISTRATION MODAL
+================================================================ -->
+    <div class="modal fade" id="regModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header border-0 pb-0 px-4 pt-4">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="text-center mb-4">
+                        <img src="DoxSpher-Transparent-Logo-2.png" alt="DoxSpher" style="height:40px;"
+                            class="mx-auto d-block">
+                        <h5 class="fw-bold mt-3">Access Your Health Vault</h5>
+                        <p class="text-muted small">Secure login for DoxSpher Patients</p>
+                    </div>
+                    <form id="patientOnboardForm">
+                        <div class="mb-3">
+                            <label class="small fw-bold mb-1 text-uppercase" style="letter-spacing:0.5px;">Full
+                                Name</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i
+                                        class="bi bi-person text-teal"></i></span>
+                                <input type="text" class="form-control border-start-0 ps-0"
+                                    placeholder="e.g. Rahul Sharma" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="small fw-bold mb-1 text-uppercase" style="letter-spacing:0.5px;">Mobile
+                                Number</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light">+91</span>
+                                <input type="tel" class="form-control" placeholder="98765-43210" required
+                                    pattern="[0-9]{10}">
+                            </div>
+                            <div class="form-text mt-1" style="font-size:0.7rem;">You will receive a 6-digit OTP for
+                                secure access.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="small fw-bold mb-1 text-uppercase" style="letter-spacing:0.5px;">Date of
+                                Birth</label>
+                            <input type="date" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-teal w-100 py-3 mt-3 shadow-sm">
+                            Request Secure OTP
+                        </button>
+                        <div class="text-center mt-4">
+                            <p class="small text-muted mb-0">By continuing, you agree to our</p>
+                            <a href="#" class="text-teal small fw-bold text-decoration-none">Privacy Policy &amp; HIPAA
+                                Terms</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================================================================
+     SCRIPTS
+================================================================ -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /* ================================================================
+           DOXSPHER PATIENT AI CHATBOT — Powered by Groq (Free & Fast)
+           Model: llama-3.3-70b-versatile
+        ================================================================ */
+
+        (function () {
+            'use strict';
+
+            /* ── 1. GROQ API KEY ─────────────────────────────────────────── */
+            const GROQ_API_KEY = 'your_groq_api_key_here';
+
+            /* ── 2. Patient-Focused System Prompt ───────────────────────── */
+            const SYSTEM_PROMPT = `You are DoxAI, the official AI assistant for DoxSpher's Patient Portal — India's premier Healthcare Management Ecosystem. You are warm, caring, and concise. Only answer questions related to DoxSpher's patient-facing features, registration, appointments, medical records, and healthcare technology.
+
+ABOUT DOXSPHER PATIENT PORTAL:
+- DoxSpher is India's premier Healthcare Management Ecosystem, currently in Early Access Phase.
+- Tagline: "Your Health, Fully Digitized" — Smart. Secure. Modern.
+- The Patient Portal allows patients to manage their health digitally — appointments, records, consultations, and more.
+- Mission: Empower doctors by automating scheduling, billing, and report tracking so they can focus 100% on patient care.
+- Vision: A secure, intelligent, user-friendly healthcare platform simplifying patient care through technology.
+- Head Office: Mumbai, Maharashtra — 401202
+- Email: doxspher@gmail.com
+- Patient Portal: doxspher.webereducom.in/doxspher-user.html
+- Doctor Portal: doxspher.webereducom.in
+
+PATIENT FEATURES:
+1. Smart Scheduling — Real-time availability syncing. Choose preferred slot and get instant confirmation. No wait-times.
+2. Unified Health History — All medical records in one place: labs, scans, prescriptions from multiple clinics in one timeline.
+3. Digital Refills — Get prescriptions sent directly to your phone. Share with pharmacists or request refills with one tap.
+4. Lab Report Access — Lab reports are pushed directly to your health vault when ready. No more calling labs or collecting papers.
+5. Health Trend Analysis — Automatically visualize vitals and lab markers over time to spot patterns.
+6. Secure Provider Access — Grant temporary access to your files to a specialist with a secure 6-digit PIN.
+7. Online Consultations — Video consultations with doctors from home. Scheduled and accessible through your portal.
+8. HIPAA Compliant — All data encrypted and handled per HIPAA standards.
+9. Patient Rating — 4.9/5 patient satisfaction rating.
+
+HOW TO REGISTER AS A PATIENT:
+- Click "Register" or "Sign In" button on the website.
+- Registration requires: Full Name, Mobile Number (+91), Date of Birth.
+- You will receive a 6-digit OTP for secure access.
+- By registering, you agree to Privacy Policy & HIPAA Terms.
+
+HOW TO BOOK AN APPOINTMENT:
+- Log in to your patient portal.
+- Browse available doctors and their real-time slot availability.
+- Choose your preferred time and confirm instantly.
+- You'll receive a confirmation on your registered mobile number.
+
+HOW TO ACCESS LAB REPORTS:
+- Once your diagnostic center uploads your reports, they appear automatically in your Health Vault.
+- No manual collection needed — reports from partner labs are pushed directly to your profile.
+- Access from anywhere, anytime through the Patient Portal.
+
+HOW ONLINE CONSULTATION WORKS:
+- Book a video consultation slot with your doctor.
+- Join the call at the scheduled time from the portal.
+- Prescriptions and notes are saved directly to your health record after the call.
+
+SECURITY & PRIVACY:
+- AES-256 encryption for all medical data.
+- HIPAA-compliant data handling.
+- Secure 6-digit PIN for granting provider access.
+- OTP-based patient login for safety.
+
+RESPONSE GUIDELINES:
+- Be warm, empathetic, and helpful — you're talking to patients, not doctors.
+- Keep responses concise (under 120 words unless more detail is needed).
+- Always stay in the context of DoxSpher Patient Portal.
+- For registration queries, direct to the "Register" button or doxspher@gmail.com.
+- Never give medical advice — always recommend consulting a doctor for health concerns.`;
+
+            /* ── 3. State & DOM ──────────────────────────────────────────── */
+            const history = [];
+            let isTyping = false;
+
+            const toggleBtn = document.getElementById('dox-chat-toggle');
+            const chatWin = document.getElementById('dox-chat-window');
+            const closeBtn = document.getElementById('dox-close-btn');
+            const messagesEl = document.getElementById('dox-messages');
+            const inputEl = document.getElementById('dox-chat-input');
+            const sendBtn = document.getElementById('dox-chat-send');
+            const chatIcon = document.getElementById('chat-icon');
+            const chatBadge = document.getElementById('chat-badge');
+            const quickBar = document.getElementById('dox-quick-bar');
+
+            /* ── 4. Helpers ──────────────────────────────────────────────── */
+            function nowTime() {
+                return new Date().toLocaleTimeString('en-IN', {
+                    hour: '2-digit', minute: '2-digit', hour12: true
+                });
+            }
+            function scrollDown() { messagesEl.scrollTop = messagesEl.scrollHeight; }
+
+            /* ── 5. Render message bubble ────────────────────────────────── */
+            function addMessage(text, sender) {
+                const wrap = document.createElement('div');
+                wrap.className = 'dox-msg ' + sender;
+
+                let html = text;
+                if (sender === 'bot') {
+                    html = text
+                        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                        .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                        .replace(/\n/g, '<br>');
+                }
+
+                const avatarHtml = sender === 'bot'
+                    ? '<div class="dox-msg-avatar"><i class="bi bi-robot"></i></div>'
+                    : '';
+
+                wrap.innerHTML =
+                    avatarHtml +
+                    '<div>' +
+                    '<div class="dox-msg-bubble">' + html + '</div>' +
+                    '<div class="dox-msg-time">' + nowTime() + '</div>' +
+                    '</div>';
+
+                messagesEl.appendChild(wrap);
+                scrollDown();
+            }
+
+            /* ── 6. Typing indicator ─────────────────────────────────────── */
+            function showTyping() {
+                const el = document.createElement('div');
+                el.id = 'dox-typing';
+                el.className = 'dox-typing';
+                el.innerHTML =
+                    '<div class="dox-msg-avatar"><i class="bi bi-robot"></i></div>' +
+                    '<div class="dox-typing-bubble"><span></span><span></span><span></span></div>';
+                messagesEl.appendChild(el);
+                scrollDown();
+            }
+            function hideTyping() {
+                const el = document.getElementById('dox-typing');
+                if (el) el.remove();
+            }
+
+            /* ── 7. Groq API call ────────────────────────────────────────── */
+            async function callGroq(userText) {
+                history.push({ role: 'user', content: userText });
+
+                const messages = [{ role: 'system', content: SYSTEM_PROMPT }].concat(
+                    history.map(function (m) {
+                        return { role: m.role === 'assistant' ? 'assistant' : 'user', content: m.content };
+                    })
+                );
+
+                const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + GROQ_API_KEY
+                    },
+                    body: JSON.stringify({
+                        model: 'llama-3.3-70b-versatile',
+                        messages: messages,
+                        max_tokens: 500,
+                        temperature: 0.7
+                    })
+                });
+
+                if (!res.ok) {
+                    const errData = await res.json().catch(function () { return {}; });
+                    const msg = errData.error && errData.error.message
+                        ? errData.error.message : 'API error ' + res.status;
+                    throw new Error(msg);
+                }
+
+                const data = await res.json();
+                const reply = data.choices &&
+                    data.choices[0] &&
+                    data.choices[0].message &&
+                    data.choices[0].message.content
+                    ? data.choices[0].message.content
+                    : 'Sorry, I did not receive a valid response. Please try again.';
+
+                history.push({ role: 'assistant', content: reply });
+                return reply;
+            }
+
+            /* ── 8. Handle send ──────────────────────────────────────────── */
+            async function handleSend(preset) {
+                const text = (preset || inputEl.value).trim();
+                if (!text || isTyping) return;
+
+                inputEl.value = '';
+                inputEl.style.height = 'auto';
+                isTyping = true;
+                sendBtn.disabled = true;
+
+                addMessage(text, 'user');
+                showTyping();
+
+                try {
+                    const reply = await callGroq(text);
+                    hideTyping();
+                    addMessage(reply, 'bot');
+                } catch (err) {
+                    hideTyping();
+                    addMessage('Connection error. Please email **doxspher@gmail.com** for help.\nError: ' + err.message, 'bot');
+                } finally {
+                    isTyping = false;
+                    sendBtn.disabled = false;
+                    inputEl.focus();
+                }
+            }
+
+            /* ── 9. Toggle open / close ──────────────────────────────────── */
+            let isOpen = false;
+
+            function openChat() {
+                isOpen = true;
+                chatWin.classList.add('open');
+                chatIcon.className = 'bi bi-x-lg';
+                chatBadge.style.display = 'none';
+                setTimeout(function () { inputEl.focus(); }, 400);
+            }
+            function closeChat() {
+                isOpen = false;
+                chatWin.classList.remove('open');
+                chatIcon.className = 'bi bi-robot';
+            }
+
+            toggleBtn.addEventListener('click', function () { isOpen ? closeChat() : openChat(); });
+            closeBtn.addEventListener('click', closeChat);
+
+            /* ── 10. Quick chips ─────────────────────────────────────────── */
+            quickBar.addEventListener('click', function (e) {
+                var chip = e.target.closest('.dox-quick-chip');
+                if (chip) handleSend(chip.getAttribute('data-q'));
+            });
+
+            /* ── 11. Textarea auto-resize ────────────────────────────────── */
+            inputEl.addEventListener('input', function () {
+                inputEl.style.height = 'auto';
+                inputEl.style.height = Math.min(inputEl.scrollHeight, 100) + 'px';
+            });
+
+            /* ── 12. Enter to send ───────────────────────────────────────── */
+            inputEl.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    handleSend();
+                }
+            });
+
+            /* ── 13. Send button ─────────────────────────────────────────── */
+            sendBtn.addEventListener('click', function () { handleSend(); });
+
+            /* ── 14. Welcome message ─────────────────────────────────────── */
+            addMessage(
+                'Namaste! I\'m **DoxAI**, your personal health guide on DoxSpher.\n\nAsk me about booking appointments, accessing your records, online consultations, or registration. How can I help you today?',
+                'bot'
+            );
+
+        })();
+    </script>
+
+</body>
+
+</html>
